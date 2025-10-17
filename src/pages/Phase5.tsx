@@ -33,50 +33,7 @@ const Phase5 = () => {
     }
   };
 
-  const findExtractionRoute = () => {
-    try {
-      // Get the cookie value
-      const cookies = document.cookie.split(';');
-      const extractionCookie = cookies.find(cookie => 
-        cookie.trim().startsWith('extraction_route=')
-      );
-      
-      if (extractionCookie) {
-        const encodedUrl = extractionCookie.split('=')[1];
-        const decodedUrl = atob(encodedUrl);
-        console.log("Decoded URL:", decodedUrl);
-        
-        // Extract the path from the URL and use React Router navigation
-        const url = new URL(decodedUrl);
-        const path = url.pathname;
-        console.log("Navigating to path:", path);
-        
-        toast({
-          title: "Route Found!",
-          description: "Extraction route decoded successfully!",
-        });
-        
-        navigate(path);
-      } else {
-        toast({
-          title: "Route Not Found",
-          description: "No extraction route found. Using direct route.",
-          variant: "destructive",
-        });
-        // Fallback to direct navigation
-        navigate("/success");
-      }
-    } catch (error) {
-      console.error("Navigation error:", error);
-      toast({
-        title: "Navigation Error",
-        description: "Using direct escape route.",
-        variant: "destructive",
-      });
-      // Fallback to direct navigation
-      navigate("/success");
-    }
-  };
+
 
   // Auto-show hint after 5 minutes
   useEffect(() => {
@@ -180,14 +137,7 @@ const Phase5 = () => {
                 </p>
               </div>
               
-              <div className="pt-4 space-y-3">
-                <Button 
-                  variant="cyber-secondary" 
-                  onClick={findExtractionRoute}
-                  className="w-full"
-                >
-                  Find Extraction Route (Advanced)
-                </Button>
+              <div className="pt-4">
                 <Button 
                   variant="cyber" 
                   onClick={() => {
