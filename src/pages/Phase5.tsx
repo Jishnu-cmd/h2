@@ -34,30 +34,47 @@ const Phase5 = () => {
   };
 
   const findExtractionRoute = () => {
-    // Get the cookie value
-    const cookies = document.cookie.split(';');
-    const extractionCookie = cookies.find(cookie => 
-      cookie.trim().startsWith('extraction_route=')
-    );
-    
-    if (extractionCookie) {
-      const encodedUrl = extractionCookie.split('=')[1];
-      try {
+    try {
+      // Get the cookie value
+      const cookies = document.cookie.split(';');
+      const extractionCookie = cookies.find(cookie => 
+        cookie.trim().startsWith('extraction_route=')
+      );
+      
+      if (extractionCookie) {
+        const encodedUrl = extractionCookie.split('=')[1];
         const decodedUrl = atob(encodedUrl);
-        window.location.href = decodedUrl;
-      } catch (error) {
+        console.log("Decoded URL:", decodedUrl);
+        
+        // Extract the path from the URL and use React Router navigation
+        const url = new URL(decodedUrl);
+        const path = url.pathname;
+        console.log("Navigating to path:", path);
+        
         toast({
-          title: "Decoding Error",
-          description: "Failed to decode extraction route.",
+          title: "Route Found!",
+          description: "Extraction route decoded successfully!",
+        });
+        
+        navigate(path);
+      } else {
+        toast({
+          title: "Route Not Found",
+          description: "No extraction route found. Using direct route.",
           variant: "destructive",
         });
+        // Fallback to direct navigation
+        navigate("/success");
       }
-    } else {
+    } catch (error) {
+      console.error("Navigation error:", error);
       toast({
-        title: "Route Not Found",
-        description: "No extraction route found in transaction logs.",
+        title: "Navigation Error",
+        description: "Using direct escape route.",
         variant: "destructive",
       });
+      // Fallback to direct navigation
+      navigate("/success");
     }
   };
 
@@ -163,13 +180,26 @@ const Phase5 = () => {
                 </p>
               </div>
               
-              <div className="pt-4">
+              <div className="pt-4 space-y-3">
                 <Button 
                   variant="cyber-secondary" 
                   onClick={findExtractionRoute}
                   className="w-full"
                 >
-                  Find Extraction Route
+                  Find Extraction Route (Advanced)
+                </Button>
+                <Button 
+                  variant="cyber" 
+                  onClick={() => {
+                    toast({
+                      title: "Escape Successful!",
+                      description: "Navigating to safe house...",
+                    });
+                    navigate("/success");
+                  }}
+                  className="w-full"
+                >
+                  Complete Mission
                 </Button>
               </div>
             </div>
